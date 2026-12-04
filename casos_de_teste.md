@@ -2,15 +2,19 @@
 
 ## 1. Testes de classificação
 
-O classificador utiliza um modelo de linguagem (LLM) para interpretar a descrição do chamado e retornar uma das três categorias disponíveis.
+O classificador utiliza um modelo de linguagem (LLM) para interpretar a descrição do chamado e retornar uma das três categorias disponíveis:
 
-| Nº | Descrição | Categoria esperada | Situação |
+- Problemas de Acesso;
+- Problemas de Impressão;
+- Outros Problemas.
+
+Os testes abaixo fazem parte do histórico de desenvolvimento e não devem ser confundidos com a validação real realizada posteriormente no ambiente Devel.
+
+| Nº | Descrição | Categoria esperada | Situação histórica |
 |---|---|---|---|
 | 01 | Minha impressra não imprime | Problemas de Impressão | Falhou na versão anterior |
 | 02 | Minha impressora não imprime | Problemas de Impressão | Passou na versão anterior |
 | 03 | Não consigo fazer login no sistema | Problemas de Acesso | Passou na versão anterior |
-
-**Observação:** os resultados acima são históricos, obtidos durante a etapa anterior de classificação. A validação da classificação com o LLM ainda depende da disponibilidade do serviço institucional.
 
 ## 2. Testes da API REST — Flask
 
@@ -22,7 +26,7 @@ O classificador utiliza um modelo de linguagem (LLM) para interpretar a descriç
 | 07 | Acessar endpoint com método GET | HTTP 405 — Método não permitido | Passou |
 | 08 | Simular falha na comunicação com o LLM | HTTP 500 e mensagem de erro | Passou |
 
-**Observação:** os testes automatizados da API utilizam mocks para simular o comportamento do LLM, permitindo validar as respostas sem depender da disponibilidade do serviço externo.
+**Observação:** os testes automatizados da API utilizam mocks para simular o comportamento do LLM. Dessa forma, verificam as respostas da aplicação sem depender da disponibilidade do serviço institucional.
 
 ## 3. Testes automatizados
 
@@ -34,27 +38,34 @@ python -m pytest testes -v
 
 **Resultado:** 6 testes aprovados.
 
+Os testes automatizados verificam o comportamento da aplicação em diferentes situações, mas não substituem a validação da comunicação real com o modelo de linguagem.
+
 ## 4. Histórico de erros encontrados durante o desenvolvimento
 
 ### Erro 01 — Importação do Flask
-- Problema: utilização de `flash` em vez de `flask`.
-- Solução: corrigida a importação da biblioteca.
+- **Problema:** utilização de `flash` em vez de `flask`.
+- **Solução:** corrigida a importação da biblioteca.
 
 ### Erro 02 — Variável request não definida
-- Problema: erro HTTP 500 causado pela ausência da importação de `request`.
-- Solução: adicionada a importação correta.
+- **Problema:** erro HTTP 500 causado pela ausência da importação de `request`.
+- **Solução:** adicionada a importação correta.
 
 ### Erro 03 — Variável descricao não definida
-- Problema: a API tentava classificar uma descrição antes de extrair seu valor do JSON.
-- Solução: adicionada a leitura do campo `descricao` e sua validação.
+- **Problema:** a API tentava classificar uma descrição antes de extrair seu valor do JSON.
+- **Solução:** adicionada a leitura do campo `descricao` e sua validação.
 
-## 5. Melhorias e validações pendentes
+### Erro 04 — Timeout do Gunicorn
+- **Problema:** durante a primeira validação real no Devel, o worker do Gunicorn atingiu o limite de tempo antes de receber a resposta do LLM.
+- **Identificação:** análise dos logs, que apresentaram a mensagem `WORKER TIMEOUT`.
+- **Solução:** o tempo limite do Gunicorn foi ampliado para 360 segundos no Dockerfile. A imagem foi reconstruída e implantada novamente.
+- **Resultado:** após a correção, os três testes reais foram concluídos com sucesso.
 
-- Validar a classificação com o LLM em funcionamento no ambiente institucional.
-- Avaliar a qualidade das respostas do modelo em diferentes descrições de chamados.
-- Testar a aplicação em execução no container Docker com o serviço LLM disponível.
-- Avaliar possíveis melhorias no tratamento de erros e na comunicação com o modelo.
+## 5. Melhorias futuras
+
+- Avaliar a qualidade das respostas do modelo em uma variedade maior de descrições de chamados.
+- Aprimorar o tratamento de erros e a comunicação com o modelo.
 - Estudar a ampliação das categorias de chamados de TI.
+- Melhorar o monitoramento e a confiabilidade da aplicação.
 
 ## 6. Status do projeto
 
@@ -63,23 +74,24 @@ python -m pytest testes -v
 - [x] Testes automatizados executados com sucesso (6 aprovados).
 - [x] Imagem Docker construída e enviada ao ambiente Devel.
 - [x] Container iniciado com Gunicorn.
-- [ ] Validação real da classificação com o LLM institucional.
-- [ ] Validação final da aplicação no ambiente Devel.
+- [x] Timeout do Gunicorn ajustado após análise dos logs.
+- [x] Validação real da classificação com o LLM institucional.
+- [x] Três classificações reais aprovadas no ambiente Devel.
 
-## Validação real no ambiente Devel
+## 7. Validação real no ambiente Devel
 
 Foram realizados três testes reais utilizando a API implantada no Devel e o modelo LLM institucional.
 
-| Descrição do chamado | Categoria retornada | Resultado |
-|---|---|---|
-| Computador sem acesso à internet | Problemas de Acesso | Aprovado |
-| Impressora não imprime | Problemas de Impressão | Aprovado |
-| Ventoinha fazendo barulho | Outros Problemas | Aprovado |
+| Nº | Descrição do chamado | Categoria retornada | Resultado |
+|---|---|---|---|
+| 01 | Computador sem acesso à internet | Problemas de Acesso | Aprovado |
+| 02 | Impressora não imprime | Problemas de Impressão | Aprovado |
+| 03 | Ventoinha fazendo barulho | Outros Problemas | Aprovado |
 
 **Resultado:** 3 de 3 classificações reais realizadas com sucesso.
 
-Endpoint utilizado: POST /classificar
+- **Endpoint:** `POST /classificar`
+- **Ambiente:** Docker no Devel.
+- **Porta externa utilizada nos testes:** 33649.
 
-Ambiente: Docker no Devel.
-
-Porta externa utilizada nos testes: 33649.
+**Observação:** a disponibilidade do serviço institucional de LLM depende da janela de testes do ambiente. Portanto, a execução da classificação real depende de o serviço estar disponível.
