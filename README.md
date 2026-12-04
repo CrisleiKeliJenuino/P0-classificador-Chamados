@@ -267,7 +267,7 @@ Etapas realizadas:
 - Inicialização do container.
 - Inicialização do Gunicorn com sucesso.
 
-Status da validação: o container foi iniciado e o servidor Gunicorn apresentou nos logs a inicialização e a escuta na porta 5000. Entretanto, no momento desta documentação, o painel Devel indicava indisponibilidade do serviço LLM interno. Por isso, a classificação real por meio do ambiente publicado ainda aguarda validação.
+Status da validação: A imagem Docker foi implantada no ambiente Devel e o container foi iniciado com sucesso, utilizando Gunicorn. A validação da classificação com o LLM institucional será realizada durante a janela de testes, quando o serviço estará automaticamente disponível.
 
 ## 📈 Evolução do projeto
 
