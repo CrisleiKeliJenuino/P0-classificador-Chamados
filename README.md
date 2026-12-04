@@ -259,57 +259,35 @@ A imagem Docker foi construída e enviada ao ambiente Devel da Softex.
 
 Etapas realizadas:
 
-Construção da imagem Docker para Linux AMD64.
-
-Exportação da imagem para arquivo .tar.
-
-Upload da imagem no portal Devel.
-
-Configuração da porta interna 5000.
-
-Configuração das variáveis de ambiente.
-
-Inicialização do container.
-
-Inicialização do Gunicorn com sucesso.
+- Construção da imagem Docker para Linux AMD64.
+- Exportação da imagem para arquivo `.tar`.
+- Upload da imagem no portal Devel.
+- Configuração da porta interna 5000.
+- Configuração das variáveis de ambiente.
+- Inicialização do container.
+- Inicialização do Gunicorn com sucesso.
 
 Status da validação: o container foi iniciado e o servidor Gunicorn apresentou nos logs a inicialização e a escuta na porta 5000. Entretanto, no momento desta documentação, o painel Devel indicava indisponibilidade do serviço LLM interno. Por isso, a classificação real por meio do ambiente publicado ainda aguarda validação.
 
-📈 Evolução do projeto
+## 📈 Evolução do projeto
 
-Etapa 1 — Entrada de dados e validação.
-
-Etapa 2 — Classificação inicial baseada em regras.
-
-Etapa 3 — Separação de categoria e orientação.
-
-Etapa 4 — Organização do código em funções.
-
-Etapa 5 — Desenvolvimento da API REST com Flask.
-
-Etapa 6 — Validação de requisições HTTP.
-
-Etapa 7 — Criação dos testes automatizados.
-
-Etapa 8 — Configuração do Docker e WSL 2.
-
-Etapa 9 — Configuração do Gunicorn.
-
-Etapa 10 — Implementação da integração com LLM.
-
-Etapa 11 — Configuração das variáveis de ambiente.
-
-Etapa 12 — Construção da imagem Docker para Linux AMD64.
-
-Etapa 13 — Upload da imagem no ambiente Devel.
-
-Etapa 14 — Inicialização do container no Devel.
-
-Etapa 15 — Validação da classificação com o LLM no ambiente Devel.
-
-Etapa 16 — Validação final dos requisitos oficiais do P0.
-
-Etapa 17 — Finalização da documentação e publicação da entrega.
+- [x] **Etapa 1** — Entrada de dados e validação.
+- [x] **Etapa 2** — Classificação inicial baseada em regras.
+- [x] **Etapa 3** — Separação de categoria e orientação.
+- [x] **Etapa 4** — Organização do código em funções.
+- [x] **Etapa 5** — Desenvolvimento da API REST com Flask.
+- [x] **Etapa 6** — Validação de requisições HTTP.
+- [x] **Etapa 7** — Criação dos testes automatizados.
+- [x] **Etapa 8** — Configuração do Docker e WSL 2.
+- [x] **Etapa 9** — Configuração do Gunicorn.
+- [x] **Etapa 10** — Implementação da integração com LLM.
+- [x] **Etapa 11** — Configuração das variáveis de ambiente.
+- [x] **Etapa 12** — Construção da imagem Docker para Linux AMD64.
+- [x] **Etapa 13** — Upload da imagem no ambiente Devel.
+- [x] **Etapa 14** — Inicialização do container no Devel.
+- [ ] **Etapa 15** — Validação da classificação com o LLM no ambiente Devel.
+- [ ] **Etapa 16** — Validação final dos requisitos oficiais do P0.
+- [ ] **Etapa 17** — Finalização da documentação e publicação da entrega.
 
 ⚠️ Observações técnicas
 
