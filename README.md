@@ -267,7 +267,19 @@ Etapas realizadas:
 - Inicialização do container.
 - Inicialização do Gunicorn com sucesso.
 
-Status da validação: A imagem Docker foi implantada no ambiente Devel e o container foi iniciado com sucesso, utilizando Gunicorn. A validação da classificação com o LLM institucional será realizada durante a janela de testes, quando o serviço estará automaticamente disponível.
+Status da validação: A imagem Docker foi implantada no ambiente Devel e o container iniciado com sucesso, utilizando Gunicorn. A integração com o LLM institucional foi validada com sucesso por meio de três testes reais na API, contemplando as categorias Problemas de Acesso, Problemas de Impressão e Outros Problemas. Resultado: 3 de 3 classificações aprovadas.
+
+## Status da validação final
+
+- [x] Integração com o LLM institucional.
+- [x] API Flask implantada no Devel.
+- [x] Container Docker em execução.
+- [x] Testes automatizados: 6 aprovados.
+- [x] Teste real: Problemas de Acesso.
+- [x] Teste real: Problemas de Impressão.
+- [x] Teste real: Outros Problemas.
+
+**Resultado:** 3 de 3 testes reais de classificação aprovados no ambiente Devel.
 
 ## 📈 Evolução do projeto
 
@@ -285,7 +297,7 @@ Status da validação: A imagem Docker foi implantada no ambiente Devel e o cont
 - [x] **Etapa 12** — Construção da imagem Docker para Linux AMD64.
 - [x] **Etapa 13** — Upload da imagem no ambiente Devel.
 - [x] **Etapa 14** — Inicialização do container no Devel.
-- [ ] **Etapa 15** — Validação da classificação com o LLM no ambiente Devel.
+- [x] **Etapa 15** — Validação da classificação com o LLM no ambiente Devel.
 - [ ] **Etapa 16** — Validação final dos requisitos oficiais do P0.
 - [ ] **Etapa 17** — Finalização da documentação e publicação da entrega.
 

@@ -65,3 +65,21 @@ python -m pytest testes -v
 - [x] Container iniciado com Gunicorn.
 - [ ] Validação real da classificação com o LLM institucional.
 - [ ] Validação final da aplicação no ambiente Devel.
+
+## Validação real no ambiente Devel
+
+Foram realizados três testes reais utilizando a API implantada no Devel e o modelo LLM institucional.
+
+| Descrição do chamado | Categoria retornada | Resultado |
+|---|---|---|
+| Computador sem acesso à internet | Problemas de Acesso | Aprovado |
+| Impressora não imprime | Problemas de Impressão | Aprovado |
+| Ventoinha fazendo barulho | Outros Problemas | Aprovado |
+
+**Resultado:** 3 de 3 classificações reais realizadas com sucesso.
+
+Endpoint utilizado: POST /classificar
+
+Ambiente: Docker no Devel.
+
+Porta externa utilizada nos testes: 33649.
