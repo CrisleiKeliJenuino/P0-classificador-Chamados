@@ -1,22 +1,40 @@
-
-# Casos de Teste — Classificador de Chamados de TI
+# Casos de Teste — Classificador Inteligente de Chamados de TI
 
 ## 1. Testes de classificação
 
-| Nº | Descrição | Categoria esperada | Resultado obtido | Situação |
-|---|---|---|---|---|
-| 01 | Minha impressra não imprime | Problemas de Impressão | Outros Problemas | Falhou |
-| 02 | Minha impressora não imprime | Problemas de Impressão | Problemas de Impressão | Passou |
-| 03 | Não consigo fazer login no sistema | Problemas de Acesso | Problemas de Acesso | Passou |
+O classificador utiliza um modelo de linguagem (LLM) para interpretar a descrição do chamado e retornar uma das três categorias disponíveis.
+
+| Nº | Descrição | Categoria esperada | Situação |
+|---|---|---|---|
+| 01 | Minha impressra não imprime | Problemas de Impressão | Falhou na versão anterior |
+| 02 | Minha impressora não imprime | Problemas de Impressão | Passou na versão anterior |
+| 03 | Não consigo fazer login no sistema | Problemas de Acesso | Passou na versão anterior |
+
+**Observação:** os resultados acima são históricos, obtidos durante a etapa anterior de classificação. A validação da classificação com o LLM ainda depende da disponibilidade do serviço institucional.
 
 ## 2. Testes da API REST — Flask
 
-| Nº | Descrição do teste | Resultado esperado | Resultado obtido | Situação |
-|---|---|---|---|---|
-| 04 | Enviar chamado sobre senha via POST | HTTP 200 e categoria Problemas de Acesso | Categoria Problemas de Acesso retornada com sucesso | Passou |
-| 05 | Enviar descrição vazia via POST | HTTP 400 e mensagem de validação | HTTP 400 e mensagem "Informe uma descrição válida." | Passou |
+| Nº | Descrição do teste | Resultado esperado | Situação |
+|---|---|---|---|
+| 04 | Enviar chamado válido via POST | HTTP 200 e retorno da descrição e categoria | Passou |
+| 05 | Enviar descrição vazia via POST | HTTP 400 e mensagem de validação | Passou |
+| 06 | Enviar JSON inválido ou ausente | HTTP 400 e mensagem de erro | Passou |
+| 07 | Acessar endpoint com método GET | HTTP 405 — Método não permitido | Passou |
+| 08 | Simular falha na comunicação com o LLM | HTTP 500 e mensagem de erro | Passou |
 
-## 3. Erros encontrados durante o desenvolvimento
+**Observação:** os testes automatizados da API utilizam mocks para simular o comportamento do LLM, permitindo validar as respostas sem depender da disponibilidade do serviço externo.
+
+## 3. Testes automatizados
+
+Os testes foram executados com Pytest:
+
+```powershell
+python -m pytest testes -v
+```
+
+**Resultado:** 6 testes aprovados.
+
+## 4. Histórico de erros encontrados durante o desenvolvimento
 
 ### Erro 01 — Importação do Flask
 - Problema: utilização de `flash` em vez de `flask`.
@@ -30,10 +48,20 @@
 - Problema: a API tentava classificar uma descrição antes de extrair seu valor do JSON.
 - Solução: adicionada a leitura do campo `descricao` e sua validação.
 
-## 4. Melhorias pendentes
+## 5. Melhorias e validações pendentes
 
-- Melhorar o reconhecimento de palavras digitadas incorretamente.
-- Ampliar as categorias de chamados de TI.
-- Integrar o classificador com um LLM.
-- Testar a aplicação em um container Docker.
-- Validar a execução no ambiente da Softex.
+- Validar a classificação com o LLM em funcionamento no ambiente institucional.
+- Avaliar a qualidade das respostas do modelo em diferentes descrições de chamados.
+- Testar a aplicação em execução no container Docker com o serviço LLM disponível.
+- Avaliar possíveis melhorias no tratamento de erros e na comunicação com o modelo.
+- Estudar a ampliação das categorias de chamados de TI.
+
+## 6. Status do projeto
+
+- [x] Integração com LLM implementada.
+- [x] API REST desenvolvida com Flask.
+- [x] Testes automatizados executados com sucesso (6 aprovados).
+- [x] Imagem Docker construída e enviada ao ambiente Devel.
+- [x] Container iniciado com Gunicorn.
+- [ ] Validação real da classificação com o LLM institucional.
+- [ ] Validação final da aplicação no ambiente Devel.

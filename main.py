@@ -1,20 +1,9 @@
+from llm import classificar_com_llm
+
+import sys
 
 def descricao_vazia(descricao):
     return descricao.strip() == ""
-
-
-def classificar_chamado(descricao):
-    descricao_lower = descricao.lower()
-
-    palavras_acesso = ["senha", "login", "acess", "bloquead", "permissão"]
-    palavras_impressao = ["impressora", "imprimir", "cartucho", "toner"]
-
-    if any(palavra in descricao_lower for palavra in palavras_acesso):
-        return "Problemas de Acesso"
-    elif any(palavra in descricao_lower for palavra in palavras_impressao):
-        return "Problemas de Impressão"
-    else:
-        return "Outros Problemas"
 
 
 descricao = input("Como posso ajudá-lo? Digite o problema encontrado: ")
@@ -22,7 +11,11 @@ descricao = input("Como posso ajudá-lo? Digite o problema encontrado: ")
 if descricao_vazia(descricao):
     print("Por favor, descreva o problema encontrado para que possamos ajudá-lo.")
 else:
-    categoria = classificar_chamado(descricao)
+    try:
+        categoria = classificar_com_llm(descricao)
+    except Exception as e:
+        print(f"Erro ao classificar o chamado: {e}")
+        sys.exit(1)
 
     print("Problema encontrado:", descricao)
 

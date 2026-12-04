@@ -1,29 +1,16 @@
-import urllib.request
-import json
+from api import app
+from unittest.mock import patch
 
-url = "https://jsonplaceholder.typicode.com/posts"
+def teste_post_classificar():
+    cliente = app.test_client()
 
-dados = {
-    "title": "Teste de chamado de TI",
-    "body": "Não consigo acessar meu e-mail",
-    "userId": 1
-}
+    with patch("api.classificar_com_llm") as mock_llm:
+        mock_llm.return_value = "Problemas de Acesso"
 
-dados_json = json.dumps(dados).encode("utf-8")
+        resposta = cliente.post(
+            "/classificar",
+            json={"descricao": "Não consigo acessar meu e-mail"}
+        )
 
-requisicao = urllib.request.Request(
-    url,
-    data=dados_json,
-    headers={"Content-Type": "application/json"},
-    method="POST"
-)
-
-resposta = urllib.request.urlopen(requisicao, timeout=10)
-
-print(resposta.status)
-
-conteudo = resposta.read().decode("utf-8")
-print(conteudo)
-
-resultado = json.loads(conteudo)
-print(resultado["id"])
+        assert resposta.status_code == 200
+        assert resposta.json["categoria"] == "Problemas de Acesso"

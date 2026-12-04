@@ -1,68 +1,87 @@
-
 # 🖥️ Classificador Inteligente de Chamados de TI
 
-Projeto desenvolvido durante o **Trends IA — P0: Primeiro Fluxo com LLM**, com o objetivo de criar uma aplicação Python para classificação de chamados de suporte técnico, evoluindo até a integração com um modelo de linguagem (LLM) via API REST.
+Projeto desenvolvido durante o **Trends IA — P0: Primeiro Fluxo com LLM**, com o objetivo de desenvolver uma aplicação Python capaz de classificar chamados de suporte técnico utilizando um Modelo de Linguagem de Grande Escala (LLM).
+
+A aplicação recebe a descrição de um problema técnico, identifica sua categoria por meio de inteligência artificial e fornece uma orientação inicial ao usuário.
+
+O projeto evoluiu de um classificador baseado em regras para uma solução integrada a um LLM, com aplicação de terminal, API REST, testes automatizados e execução em container Docker.
 
 ## 🎯 Objetivo
 
-Desenvolver um sistema capaz de receber a descrição de um problema técnico, identificar sua categoria e fornecer uma orientação inicial ao usuário.
+Desenvolver uma solução capaz de interpretar descrições de problemas técnicos e classificá-las em três categorias:
 
-O projeto começou como uma aplicação de terminal, evoluiu para uma API REST com Flask e atualmente também funciona em um container Docker utilizando Gunicorn.
+- Problemas de Acesso
+- Problemas de Impressão
+- Outros Problemas
+
+A classificação é realizada por um modelo de linguagem, permitindo interpretar diferentes formas de descrever um mesmo problema.
 
 ## 🚀 Funcionalidades implementadas
 
-### Aplicação de terminal — main.py
+### Aplicação de terminal — `main.py`
 
-- Entrada de chamados pelo terminal.
+- Recebimento de chamados pelo terminal.
 - Validação de descrições vazias.
-- Normalização do texto para letras minúsculas.
-- Identificação de palavras-chave utilizando listas e `any()`.
-- Classificação com `if`, `elif` e `else`.
-- Exibição da categoria e orientação ao usuário.
+- Integração com a função `classificar_com_llm()`.
+- Exibição da descrição e da categoria identificada.
+- Apresentação de orientação inicial conforme a categoria.
+- Tratamento de falhas na comunicação com o LLM.
 
-### API REST — api.py
+### API REST — `api.py`
 
 - API desenvolvida com Flask.
 - Endpoint `/classificar` utilizando o método POST.
 - Recebimento de dados no formato JSON.
-- Validação do campo `descricao`.
-- Classificação por palavras-chave.
-- Retorno da descrição e categoria em JSON.
-- Resposta HTTP 200 para requisições válidas.
-- Resposta HTTP 400 para descrições inválidas ou vazias.
+- Validação do conteúdo recebido.
+- Integração com o módulo de classificação por LLM.
+- Retorno da descrição e da categoria em JSON.
+- Tratamento de erros com códigos HTTP adequados.
+
+| Situação | Código HTTP |
+|---|---:|
+| Classificação concluída | 200 |
+| JSON inválido ou descrição inválida | 400 |
+| Falha durante a classificação | 500 |
+| Método HTTP não permitido | 405 |
+
+### Integração com LLM — `llm.py`
+
+- Utilização do SDK da OpenAI.
+- Comunicação com uma API compatível com OpenAI.
+- Integração com o modelo `qwen3.5:9b-q4_K_M`, disponibilizado no ambiente institucional.
+- Envio da descrição do chamado para classificação.
+- Instruções ao modelo para retornar somente uma das três categorias.
+- Configuração de endereço, credenciais, modelo e timeout por variáveis de ambiente.
+- Timeout configurável, com padrão de 300 segundos.
 
 ### Containerização com Docker
 
-- Criação do `Dockerfile`.
-- Utilização da imagem base `python:3.13-slim`.
-- Instalação automática das dependências.
+- Criação de imagem baseada em `python:3.13-slim`.
+- Instalação das dependências pelo `requirements.txt`.
 - Configuração do `.dockerignore`.
 - Execução da API com Gunicorn 23.0.0.
-- Comunicação HTTP entre Windows e container Linux.
-- Construção e execução da imagem testadas localmente.
-
-## 📂 Categorias atuais
-
-| Categoria | Palavras-chave |
-|---|---|
-| Problemas de Acesso | senha, login, acess, bloquead, permissão |
-| Problemas de Impressão | impressora, imprimir, cartucho, toner |
-| Outros Problemas | Descrições não reconhecidas pelas regras |
+- Exposição da porta 5000.
+- Construção da imagem para arquitetura Linux AMD64.
+- Upload da imagem para o ambiente Devel da Softex.
 
 ## 🛠️ Tecnologias utilizadas
 
-- Python
+- Python 3.13
 - Flask 3.1.3
 - Gunicorn 23.0.0
+- OpenAI SDK 3.60.0
+- python-dotenv 1.2.4
+- Pytest
 - API REST
 - HTTP e JSON
 - Docker e Docker Desktop
-- WSL 2 com Ubuntu
+- WSL 2
 - Git e GitHub
 - Visual Studio Code
 - PowerShell
+- Modelo Qwen 3.5
 
-## 📁 Estrutura do projeto
+## 📂 Estrutura do projeto
 
 ```text
 P0-classificador-Chamados/
@@ -71,83 +90,107 @@ P0-classificador-Chamados/
 ├── Dockerfile
 ├── README.md
 ├── api.py
+├── llm.py
 ├── main.py
+├── pytest.ini
 ├── requirements.txt
 ├── casos_de_teste.md
 └── testes/
+    ├── teste_erros.py
+    ├── teste_funcoes.py
     ├── teste_get.py
-    ├── teste_post.py
-    └── testes_erros.py
+    └── teste_post.py
 ```
 
-## ▶️ Como executar localmente
+Arquivos locais e temporários, como `.env`, imagens Docker exportadas, caches e arquivos compilados do Python, não fazem parte do repositório.
 
-### 1. Clone o repositório
+## ⚙️ Configuração do ambiente
+
+### 1. Clonar o repositório
 
 ```bash
 git clone https://github.com/CrisleiKeliJenuino/P0-classificador-Chamados.git
 ```
 
-### 2. Acesse a pasta
+### 2. Acessar a pasta
 
 ```bash
 cd P0-classificador-Chamados
 ```
 
-### 3. Instale as dependências
+### 3. Instalar as dependências
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 4. Execute a aplicação de terminal
+### 4. Configurar as variáveis de ambiente
+
+Criar um arquivo `.env` na raiz do projeto:
+
+```env
+LLM_BASE_URL=https://llm-internal.softex:9001/v1
+LLM_API_KEY=anything
+LLM_MODEL=qwen3.5:9b-q4_K_M
+LLM_TIMEOUT=300
+```
+
+**Importante:** o endereço do LLM institucional só é acessível a partir do ambiente autorizado da Devel. A execução local pode não conseguir estabelecer conexão com esse serviço.
+
+O arquivo `.env` não deve ser enviado ao GitHub.
+
+## ▶️ Executando a aplicação
+
+### Aplicação de terminal
 
 ```bash
 python main.py
 ```
 
-Digite a descrição de um problema técnico quando solicitado.
+Informe a descrição do problema técnico quando solicitado.
 
-### 5. Execute a API Flask
+### API Flask
 
 ```bash
 python api.py
 ```
 
-A API ficará disponível em:
+A API ficará disponível localmente em:
 
 `http://127.0.0.1:5000`
 
-Essa forma de execução utiliza o servidor de desenvolvimento do Flask.
-
-### 6. Teste a API pelo PowerShell
+### Testando a API
 
 Em outro terminal PowerShell:
 
 ```powershell
 $dados = @{
-    descricao = "Esqueci minha senha"
+    descricao = "Esqueci minha senha e não consigo acessar o sistema"
 } | ConvertTo-Json
 
-Invoke-RestMethod -Uri "http://127.0.0.1:5000/classificar" -Method POST -Body $dados -ContentType "application/json; charset=utf-8"
+Invoke-RestMethod `
+    -Uri "http://127.0.0.1:5000/classificar" `
+    -Method POST `
+    -Body $dados `
+    -ContentType "application/json; charset=utf-8"
 ```
 
-Exemplo de resposta:
+Exemplo ilustrativo de resposta:
 
 ```json
 {
-  "categoria": "Problemas de Acesso",
-  "descricao": "Esqueci minha senha"
+    "descricao": "Esqueci minha senha e não consigo acessar o sistema",
+    "categoria": "Problemas de Acesso"
 }
 ```
+
+A resposta efetiva depende da classificação realizada pelo modelo.
 
 ## 🐳 Executando com Docker
 
 É necessário ter o Docker instalado e em funcionamento.
 
 ### 1. Construir a imagem
-
-Na pasta principal do projeto:
 
 ```powershell
 docker build -t classificador-p0:latest .
@@ -156,119 +199,132 @@ docker build -t classificador-p0:latest .
 ### 2. Executar o container
 
 ```powershell
-docker run --rm -p 5001:5000 classificador-p0:latest
+docker run --rm -p 5001:5000 --env-file .env classificador-p0:latest
 ```
 
-A API ficará acessível pelo Windows em:
+A API ficará acessível em:
 
 `http://localhost:5001/classificar`
 
-O container utiliza o **Gunicorn** para executar a aplicação Flask na porta 5000.
+O container utiliza Gunicorn para executar a aplicação Flask na porta 5000.
 
-### 3. Testar a classificação
-
-Em outro terminal PowerShell:
+### 3. Testar a API no Docker
 
 ```powershell
 $dados = @{
     descricao = "Minha impressora não está funcionando"
 } | ConvertTo-Json
 
-Invoke-RestMethod -Uri "http://localhost:5001/classificar" -Method POST -Body $dados -ContentType "application/json; charset=utf-8"
+Invoke-RestMethod `
+    -Uri "http://localhost:5001/classificar" `
+    -Method POST `
+    -Body $dados `
+    -ContentType "application/json; charset=utf-8"
 ```
 
-Resposta obtida nos testes:
+**Observação:** a comunicação com o LLM institucional depende da execução no ambiente autorizado da Softex.
 
-```json
-{
-  "categoria": "Problemas de Impressão",
-  "descricao": "Minha impressora não está funcionando"
-}
-```
+## 🧪 Testes automatizados
 
-### 4. Verificar o tamanho da imagem
+Os testes foram desenvolvidos utilizando Pytest.
+
+O arquivo `pytest.ini` configura o reconhecimento dos arquivos com o padrão `teste_*.py`.
+
+Para executar:
 
 ```powershell
-docker images classificador-p0
+python -m pytest testes -v
 ```
 
-Resultado registrado em 23/11/2026:
+### Arquivos de teste
 
-| Indicador | Resultado |
+| Arquivo | Finalidade |
 |---|---|
-| Imagem | classificador-p0:latest |
-| Servidor | Gunicorn 23.0.0 |
-| Uso de disco | 200 MB |
-| Content size | 48,7 MB |
-| Limite de referência | 1024 MB |
-| Situação | Dentro do limite |
+| `teste_funcoes.py` | Testes das funções de classificação |
+| `teste_post.py` | Testes da requisição POST |
+| `teste_get.py` | Verificação de método HTTP não permitido |
+| `teste_erros.py` | Testes de validação e tratamento de falhas |
 
-Os valores podem variar conforme a versão da imagem e o ambiente Docker.
+**Resultado registrado: 6 testes aprovados.**
 
-## 🧪 Testes realizados
+```text
+6 passed
+```
 
-| Teste | Resultado |
-|---|---|
-| Reconhecimento de chamado sobre login | Passou |
-| Reconhecimento de chamado sobre impressora | Passou |
-| Reconhecimento de palavra digitada incorretamente | Falhou |
-| Requisição POST com descrição válida | Passou |
-| Validação de descrição vazia via API | Passou |
-| Construção da imagem Docker | Passou |
-| Inicialização da API no Docker com Flask | Passou |
-| Inicialização da API com Gunicorn | Passou |
-| Requisição POST para API no Docker com Gunicorn | Passou |
+Os testes automatizados utilizam simulações (mocks) quando necessário, permitindo verificar o comportamento da aplicação sem depender de uma chamada real ao serviço LLM.
 
-Os registros iniciais estão disponíveis em `casos_de_teste.md`.
+## ☁️ Implantação no ambiente Devel
 
-Os testes de Docker e Gunicorn foram realizados manualmente pelo terminal.
+A imagem Docker foi construída e enviada ao ambiente Devel da Softex.
 
-## 📈 Evolução do projeto
+Etapas realizadas:
 
-- [x] Etapa 1 — Entrada de dados e validação.
-- [x] Etapa 2 — Classificação inicial com if, elif e else.
-- [x] Etapa 3 — Separação de categoria e orientação.
-- [x] Etapa 4 — Utilização de f-strings.
-- [x] Etapa 5 — Organização das palavras-chave com listas e any().
-- [x] Etapa 6 — Normalização do texto.
-- [x] Etapa 7 — Organização do código em funções.
-- [x] Etapa 8 — Instalação e configuração do Flask.
-- [x] Etapa 9 — Desenvolvimento da primeira API REST.
-- [x] Etapa 10 — Testes HTTP POST e validação de entrada.
-- [x] Etapa 11 — Instalação do WSL 2 e Docker Desktop.
-- [x] Etapa 12 — Criação e teste da imagem Docker.
-- [x] Etapa 13 — Configuração do .dockerignore.
-- [x] Etapa 14 — Configuração do Gunicorn.
-- [x] Etapa 15 — Teste da API com Gunicorn dentro do Docker.
-- [ ] Etapa 16 — Integração com o LLM da Softex.
-- [ ] Etapa 17 — Testes da integração com LLM.
-- [ ] Etapa 18 — Preparação da imagem para entrega.
-- [ ] Etapa 19 — Publicação e validação no portal, conforme os requisitos oficiais.
-- [ ] Etapa 20 — Revisão final da documentação e dos testes.
+Construção da imagem Docker para Linux AMD64.
 
-## ⚠️ Limitações atuais
+Exportação da imagem para arquivo .tar.
 
-O classificador ainda utiliza regras baseadas em palavras-chave.
+Upload da imagem no portal Devel.
 
-A aplicação pode não reconhecer erros de digitação, termos ambíguos ou descrições sem palavras cadastradas.
+Configuração da porta interna 5000.
 
-A API ainda não está integrada a um modelo de linguagem (LLM).
+Configuração das variáveis de ambiente.
 
-As orientações iniciais são fornecidas pela aplicação de terminal. A API retorna a descrição e a categoria.
+Inicialização do container.
 
-A imagem Docker foi construída e testada localmente, mas ainda não foi publicada no ambiente de entrega.
+Inicialização do Gunicorn com sucesso.
 
-## 🔜 Próximos passos
+Status da validação: o container foi iniciado e o servidor Gunicorn apresentou nos logs a inicialização e a escuta na porta 5000. Entretanto, no momento desta documentação, o painel Devel indicava indisponibilidade do serviço LLM interno. Por isso, a classificação real por meio do ambiente publicado ainda aguarda validação.
 
-- Conferir os requisitos oficiais do P0.
-- Integrar a aplicação ao LLM disponibilizado pela Softex.
-- Validar as respostas e implementar o tratamento de erros necessário.
-- Testar novamente a aplicação no Docker após a integração.
-- Preparar o arquivo de imagem para entrega no formato exigido.
-- Revisar os testes e finalizar a documentação.
+📈 Evolução do projeto
 
-## 👩‍💻 Autora
+Etapa 1 — Entrada de dados e validação.
 
-**Crislei Keli Jenuino**
+Etapa 2 — Classificação inicial baseada em regras.
 
-Projeto educacional desenvolvido durante o programa Trends IA, com foco no aprendizado prático de Python, APIs REST, inteligência artificial, Git, GitHub e Docker.
+Etapa 3 — Separação de categoria e orientação.
+
+Etapa 4 — Organização do código em funções.
+
+Etapa 5 — Desenvolvimento da API REST com Flask.
+
+Etapa 6 — Validação de requisições HTTP.
+
+Etapa 7 — Criação dos testes automatizados.
+
+Etapa 8 — Configuração do Docker e WSL 2.
+
+Etapa 9 — Configuração do Gunicorn.
+
+Etapa 10 — Implementação da integração com LLM.
+
+Etapa 11 — Configuração das variáveis de ambiente.
+
+Etapa 12 — Construção da imagem Docker para Linux AMD64.
+
+Etapa 13 — Upload da imagem no ambiente Devel.
+
+Etapa 14 — Inicialização do container no Devel.
+
+Etapa 15 — Validação da classificação com o LLM no ambiente Devel.
+
+Etapa 16 — Validação final dos requisitos oficiais do P0.
+
+Etapa 17 — Finalização da documentação e publicação da entrega.
+
+⚠️ Observações técnicas
+
+A aplicação depende da disponibilidade do serviço LLM institucional.
+
+A classificação é realizada pelo modelo de linguagem, e não por palavras-chave locais.
+
+Os testes automatizados não substituem a validação da comunicação real com o modelo.
+
+O endpoint institucional requer execução dentro do ambiente autorizado.
+
+As credenciais e configurações locais são mantidas fora do controle de versão.
+
+👩‍💻 Autora
+
+Crislei Keli Jenuino
+
+Projeto educacional desenvolvido durante o programa Trends IA, com foco no aprendizado prático de Python, APIs REST, integração com modelos de linguagem, testes automatizados, Git, GitHub e Docker.

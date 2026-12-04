@@ -1,20 +1,8 @@
 from flask import Flask, request, jsonify
 
+from llm import classificar_com_llm
+
 app = Flask(__name__)
-
-def classificar_chamado(descricao):
-    descricao_lower = descricao.lower()
-
-    palavras_acesso = ["senha", "login", "acess", "bloquead", "permissão"]
-    palavras_impressao = ["impressora", "imprimir", "cartucho", "toner"]
-
-    if any(palavra in descricao_lower for palavra in palavras_acesso):
-        return "Problemas de Acesso"    
-    elif any(palavra in descricao_lower for palavra in palavras_impressao):
-        return "Problemas de Impressão"
-    else:
-        return "Outros Problemas"
-
 
 @app.route('/classificar', methods=['POST'])
 def classificar():
@@ -32,7 +20,12 @@ def classificar():
             "erro": "Informe uma descrição válida."
         }), 400
 
-    categoria = classificar_chamado(descricao)
+    try:
+        categoria = classificar_com_llm(descricao)
+    except Exception:
+        return jsonify({
+            "erro": "Não foi possível classificar o chamado. Tente novamente."
+        }), 500
 
     return jsonify({
         "descricao": descricao,

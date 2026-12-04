@@ -16,4 +16,5 @@ venv/
 # Configurações Locais
 .vscode/
 
-teste_funcoes.py
+.pytest_cache/
+*.tar
