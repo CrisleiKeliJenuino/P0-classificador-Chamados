@@ -342,8 +342,8 @@ Integração com o modelo Qwen institucional, configuração por variáveis de a
 - [x] **Etapa 13** — Upload da imagem no ambiente Devel.
 - [x] **Etapa 14** — Inicialização do container no Devel.
 - [x] **Etapa 15** — Validação da classificação com o LLM no ambiente Devel.
-- [ ] **Etapa 16** — Validação final dos requisitos oficiais do P0.
-- [ ] **Etapa 17** — Finalização da documentação e publicação da entrega.
+- [x] **Etapa 16** — Validação final dos requisitos oficiais do P0.
+- [x] **Etapa 17** — Finalização da documentação e publicação da entrega.
 
 ## ⚠️ Limitações conhecidas
 
