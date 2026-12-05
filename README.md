@@ -16,6 +16,39 @@ Desenvolver uma solução capaz de interpretar descrições de problemas técnic
 
 A classificação é realizada por um modelo de linguagem, permitindo interpretar diferentes formas de descrever um mesmo problema.
 
+
+## 🎥 Demonstração do projeto
+
+Confira a apresentação do Classificador Inteligente de Chamados de TI, com explicação da solução, demonstração da aplicação e implantação no ambiente Devel.
+
+▶️ [Assistir à apresentação no YouTube](https://youtu.be/lQ9HFGAtYi0)
+
+
+## 👥 Público-alvo
+
+A solução foi desenvolvida para equipes de suporte técnico de TI e profissionais responsáveis pelo atendimento de chamados, além de usuários que precisam registrar problemas relacionados ao acesso a sistemas, impressão e outros recursos de informática.
+
+O objetivo é auxiliar na identificação inicial do tipo de problema, facilitando a organização e o encaminhamento dos chamados.
+
+## 🤖 Por que utilizar um modelo de linguagem (LLM)?
+
+Uma classificação baseada somente em palavras-chave depende de termos previamente cadastrados e pode apresentar dificuldades quando o usuário descreve o mesmo problema utilizando palavras diferentes, erros de digitação ou expressões informais.
+
+A utilização de um modelo de linguagem permite interpretar o contexto da descrição e identificar a categoria mais adequada, mesmo quando o chamado é escrito de maneiras diferentes.
+
+O projeto utiliza o modelo Qwen disponibilizado no ambiente institucional, por meio de uma API compatível com o padrão OpenAI.
+
+## 🔄 Como a solução funciona?
+
+1. O usuário informa a descrição de um problema técnico pelo terminal ou envia uma requisição POST para a API REST.
+2. A aplicação valida a entrada recebida.
+3. A descrição é encaminhada ao módulo `llm.py`.
+4. O módulo envia a solicitação ao modelo de linguagem institucional.
+5. O modelo interpreta o chamado e retorna uma das três categorias disponíveis.
+6. A aplicação apresenta a categoria identificada e, na execução pelo terminal, uma orientação inicial correspondente.
+
+Na utilização pela API, o resultado é retornado em formato JSON, acompanhado da descrição original do chamado.
+
 ## 🚀 Funcionalidades implementadas
 
 ### Aplicação de terminal — `main.py`
@@ -283,6 +316,17 @@ Status da validação: A imagem Docker foi implantada no ambiente Devel e o cont
 
 ## 📈 Evolução do projeto
 
+O projeto foi desenvolvido progressivamente em três níveis:
+
+### Nível Básico — Classificação inicial
+Desenvolvimento do classificador em Python utilizando regras e palavras-chave, validação das entradas e definição das três categorias de chamados.
+
+### Nível Intermediário — Organização e disponibilização da solução
+Refatoração do código em funções, separação de responsabilidades, criação da API REST com Flask e implementação de testes automatizados.
+
+### Nível Avançado — Integração com LLM e implantação
+Integração com o modelo Qwen institucional, configuração por variáveis de ambiente, containerização com Docker, execução com Gunicorn e validação real no ambiente Devel.
+
 - [x] **Etapa 1** — Entrada de dados e validação.
 - [x] **Etapa 2** — Classificação inicial baseada em regras.
 - [x] **Etapa 3** — Separação de categoria e orientação.
@@ -301,17 +345,16 @@ Status da validação: A imagem Docker foi implantada no ambiente Devel e o cont
 - [ ] **Etapa 16** — Validação final dos requisitos oficiais do P0.
 - [ ] **Etapa 17** — Finalização da documentação e publicação da entrega.
 
-⚠️ Observações técnicas
+## ⚠️ Limitações conhecidas
 
-A aplicação depende da disponibilidade do serviço LLM institucional.
+- **Dependência do serviço institucional:** a classificação depende da disponibilidade do serviço LLM da Softex, que funciona durante a janela de testes autorizada.
+- **Conectividade:** a execução local pode não conseguir acessar o endpoint institucional, pois ele requer o ambiente autorizado.
+- **Tempo de resposta:** a classificação pode levar mais tempo dependendo da disponibilidade e do processamento do modelo.
+- **Categorias limitadas:** a aplicação trabalha com três categorias previamente definidas e não contempla todos os tipos possíveis de chamados de TI.
+- **Ausência de interface gráfica:** nesta versão, a interação ocorre pelo terminal ou por requisições à API REST.
+- **Validação:** foram realizados seis testes automatizados com simulações e três classificações reais no ambiente Devel. Uma quantidade maior de cenários ainda é necessária para avaliar a precisão do modelo em situações variadas.
 
-A classificação é realizada pelo modelo de linguagem, e não por palavras-chave locais.
-
-Os testes automatizados não substituem a validação da comunicação real com o modelo.
-
-O endpoint institucional requer execução dentro do ambiente autorizado.
-
-As credenciais e configurações locais são mantidas fora do controle de versão.
+As credenciais e configurações locais são mantidas fora do controle de versão. O arquivo `.env.example` apresenta apenas os parâmetros necessários para configurar a integração.
 
 👩‍💻 Autora
 
